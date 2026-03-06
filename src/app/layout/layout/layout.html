@@ -1,0 +1,87 @@
+<app-global-loader></app-global-loader>
+<mat-sidenav-container class="mat-sidenav-container" autosize>
+
+  <mat-sidenav 
+    mode="side" 
+    [opened]="true"
+    [class.collapsed]="collapsed"
+    class="sidebar">
+
+    <div class="logo" *ngIf="!collapsed">Dashclick</div>
+
+    <nav>
+      <a *ngFor="let item of menuItems"
+        [routerLink]="item.route">
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <button mat-button>
+      <mat-icon>dashboard</mat-icon>
+      <span *ngIf="!collapsed">Dashboard</span>
+    </button>
+
+    <button mat-button>
+      <mat-icon>folder</mat-icon>
+      <span *ngIf="!collapsed">Projects</span>
+    </button>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+    <mat-toolbar color="primary">
+
+      
+      <button mat-icon-button (click)="toggleSidebar()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span>Project Manager</span>
+      <span class="spacer"></span>
+
+      
+      <button mat-icon-button (click)="themeService.toggleTheme()">
+        <mat-icon>
+          {{ themeService.isDark() ? 'light_mode' : 'dark_mode' }}
+        </mat-icon>
+      </button>
+
+      <div class="user-section" [matMenuTriggerFor]="userMenu">
+
+      <div class="user-info">
+        <div class="user-avatar">
+          {{ user?.username?.charAt(0) | uppercase }}
+        </div>
+
+        <div class="user-text" *ngIf="!collapsed">
+          <div class="username">{{ user?.username }}</div>
+          <div class="role">{{ user?.role }}</div>
+        </div>
+      </div>
+
+      <mat-icon>expand_more</mat-icon>
+
+    </div>
+
+    <mat-menu #userMenu="matMenu" class="user-menu">
+      <button mat-menu-item>
+        <mat-icon>person</mat-icon>
+        <span>Mi Perfil</span>
+      </button>
+
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Cerrar sesión</span>
+      </button>
+    </mat-menu>
+
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

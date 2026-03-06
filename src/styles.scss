@@ -1,0 +1,39 @@
+
+@use '@angular/material' as mat;
+
+/* Cargar core */
+@include mat.core();
+
+/* Crear tema claro */
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$blue-palette,
+  ),
+));
+
+/* Crear tema oscuro */
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$blue-palette,
+  ),
+));
+
+/* Aplicar tema claro por defecto */
+html {
+  @include mat.all-component-themes($light-theme);
+}
+
+/* Clase para dark mode */
+.dark-theme {
+  @include mat.all-component-colors($dark-theme);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+mat-sidenav-container {
+  height: 100vh;
+}

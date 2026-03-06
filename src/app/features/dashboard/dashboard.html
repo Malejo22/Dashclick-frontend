@@ -1,0 +1,58 @@
+<div class="dashboard">
+
+    <div class="dashboard" [ngClass]="isAdmin ? 'admin-theme' : 'user-theme'">
+
+      <h2 class="panel-title">
+        {{ isAdmin ? 'Panel Administrativo' : 'Panel de Usuario' }}
+      </h2>
+
+      <div class="kpi-grid">
+
+        <mat-card class="kpi-card" *ngFor="let card of cards; let i = index"
+                  [style.animationDelay.ms]="i * 120">
+          <h3>{{ card.value }}</h3>
+          <p>{{ card.label }}</p>
+        </mat-card>
+
+      </div>
+
+      <div class="dashboard-content">
+
+
+  <mat-card class="activity-card">
+    <h3>Actividad Reciente</h3>
+
+    <div class="activity-item" *ngFor="let item of recentActivity">
+      <div class="dot"></div>
+      <div>
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.time }}</p>
+      </div>
+    </div>
+  </mat-card>
+
+  
+  <mat-card class="summary-card">
+    <h3>Resumen General</h3>
+
+    <div class="progress-block">
+      <span>Progreso mensual</span>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="75"></div>
+      </div>
+      <small>75% completado</small>
+    </div>
+
+    <div class="progress-block">
+      <span>Objetivos alcanzados</span>
+      <div class="progress-bar">
+        <div class="progress-fill secondary" [style.width.%]="60"></div>
+      </div>
+      <small>60% completado</small>
+    </div>
+  </mat-card>
+
+</div>
+
+    </div>
+</div>
